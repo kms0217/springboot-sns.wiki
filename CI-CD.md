@@ -35,20 +35,20 @@
 
 - GIT Repository 설정
 
-    ![CI%20CD%20b06f64bafea447f0860da38a78e2e039/Untitled.png](CI%20CD%20b06f64bafea447f0860da38a78e2e039/Untitled.png)
+    ![https://github.com/xcvdv/springboot-sns/blob/master/image/jenkins1.png](https://github.com/xcvdv/springboot-sns/blob/master/image/jenkins1.png)
 
 - Git Hook
 
-    ![CI%20CD%20b06f64bafea447f0860da38a78e2e039/Untitled%201.png](CI%20CD%20b06f64bafea447f0860da38a78e2e039/Untitled%201.png)
+    ![https://github.com/xcvdv/springboot-sns/blob/master/image/jenkins2.png](https://github.com/xcvdv/springboot-sns/blob/master/image/jenkins2.png)
 
 - ssh
     - ssh플러그인 설치 후 global 설정에서 ssh credential등록 후 프로젝트 설정에 build후 ssh로 실행할 명령 작성
 
-    ![CI%20CD%20b06f64bafea447f0860da38a78e2e039/Untitled%202.png](CI%20CD%20b06f64bafea447f0860da38a78e2e039/Untitled%202.png)
+    ![https://github.com/xcvdv/springboot-sns/blob/master/image/jenkins3.png](https://github.com/xcvdv/springboot-sns/blob/master/image/jenkins3.png)
 
 - Build
 
-    ![CI%20CD%20b06f64bafea447f0860da38a78e2e039/Untitled%203.png](CI%20CD%20b06f64bafea447f0860da38a78e2e039/Untitled%203.png)
+    ![https://github.com/xcvdv/springboot-sns/blob/master/image/jenkins4.png](https://github.com/xcvdv/springboot-sns/blob/master/image/jenkins4.png)
 
 ### 배포용 Dockerfile 작성
 
