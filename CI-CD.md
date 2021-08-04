@@ -169,41 +169,5 @@ e0035f746404514495d4a0fa2710a10200ab8cddb64034198ed9a36cea3ff5f3
 [SSH] exit-status: 125
 ```
 
-- 배포 서버는 정상적으로 작동 하고 있지만 연결 끊는 작업이 없어서 생기는 operation canceled 문제 같음
-- 기존 deploy.sh코드를 아래처럼 수정
-
-    ```bash
-    #!/bin/bash
-    echo "> 최신 빌드 파일 복사"
-    if cp compose/jenkins/workspace/Minsutagram/build/libs/mygram-0.0.1-SNAPSHOT.jar . ; then
-      echo "> 성공"
-    else
-      echo "> 실패"
-      exit 1
-    fi
-
-    echo "> 기존 container, image 삭제"
-    CONTAINER_ID=`docker ps -a -q --filter ancestor="mygram"`
-    if [ ${CONTAINER_ID} ];then
-      docker stop ${CONTAINER_ID}
-      docker rm ${CONTAINER_ID}
-      docker rmi -f mygram
-    fi
-
-    echo "> 최신 빌드 파일로 도커 이미지 생성"
-    if docker build -t mygram . ; then
-      echo "> 성공"
-    else
-      echo "> 실패"
-      exit 1
-    fi
-
-    echo "> 최신 도커 이미지로 컨테이너 실행"
-    if docker run -d -p 9091:9091 -v /home/ubuntu/upload:/upload mygram ; then
-      echo "> 성공"
-      exit 0
-    else
-      echo "> 실패"
-      exit 1
-    fi
-    ```
+- 배포 서버는 정상적으로 작동 하고 있지만 연결 끊는 작업이 없어서 생기는 operation canceled 문제
+- 기존 배포용 스크립트를 각 커맨드 실행마다 예외 처리 추가 및 정상적으로 모든 명령이 수행되었을 때 ssh연결이 정상적으로 종료 되도록 수정해 해결
